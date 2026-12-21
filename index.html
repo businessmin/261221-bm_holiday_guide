@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연휴에 우리 가게는 언제 바쁠까요?</title>
+<style>
+:root{--mint:#2AC1BC;--mint-d:#1A9F9A;--mint-l:#E6F8F7;--ink:#1F2328;--sub:#6B7280;--line:#E5E7EB;--bg:#F3F5F7;--warm:#FFB547;--warm-l:#FFF4E0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);display:flex;justify-content:center;padding:24px 12px}
+.phone{width:360px;min-height:700px;background:#fff;border:10px solid #1F2328;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.notch{width:110px;height:22px;background:#1F2328;border-radius:0 0 14px 14px;margin:0 auto}
+.scr{display:none;padding:22px 22px 28px;min-height:668px;flex-direction:column}
+.scr.on{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:13px;color:var(--sub)}
+.back{border:none;background:none;font-size:20px;color:var(--ink);cursor:pointer;padding:0 6px 0 0}
+.dots{margin-left:auto;display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--mint);width:16px}
+h1{font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--mint-d)}
+h2{font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.lead{font-size:14px;color:var(--sub);line-height:1.6;margin-top:10px}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center}
+.deco{font-size:44px;margin-bottom:18px;letter-spacing:6px}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--mint);color:#fff}.btn.pri:active{background:var(--mint-d)}
+.btn.sec{background:var(--bg);color:var(--ink);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;font-size:14px;font-weight:600;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);display:flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--mint);background:var(--mint-l)}
+.chip .e{font-size:20px}
+.days{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.day{border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;display:flex;align-items:center;gap:12px}
+.day:hover{border-color:var(--mint);background:var(--mint-l)}
+.day .e{font-size:28px}.day b{display:block;font-size:16px;color:var(--ink)}.day span{font-size:13px;color:var(--sub)}
+.tag{display:inline-block;background:var(--mint-l);color:var(--mint-d);font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.bars{margin:18px 0 6px;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px}
+.row .t{font-size:12px;color:var(--sub);line-height:1.25}.row .t b{display:block;font-size:13px;color:var(--ink)}
+.trk{position:relative;height:30px;background:var(--bg);border-radius:8px;overflow:hidden}
+.trk .base{position:absolute;top:0;bottom:0;border-right:2px dashed #C3C8CF}
+.trk .fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:#CFE9E8;transition:width .5s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.trk .fill.hot{background:var(--mint);color:#fff}
+.legend{font-size:11px;color:var(--sub);display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px dashed #C3C8CF;vertical-align:middle;margin-right:4px}
+.tip{background:var(--warm-l);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin-bottom:8px}
+.tip b{display:block;margin-bottom:4px}
+.note{font-size:11px;color:var(--sub);line-height:1.5;margin-top:10px}
+.link{display:block;text-align:center;font-size:14px;color:var(--mint-d);font-weight:700;margin:12px 0 4px;text-decoration:none}
+.spacer{flex:1}
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.card .hd{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:6px}
+.card .hd .no{width:22px;height:22px;border-radius:11px;background:var(--mint);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.card p{font-size:13.5px;line-height:1.6;color:#374151}
+.card .path{font-size:12px;color:var(--sub);margin-top:6px}
+.card a{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--mint-d);text-decoration:none}
+.card.warm{background:var(--warm-l);border-color:transparent}
+.tip .lead2{font-size:13px;color:#6B5B3E;margin-bottom:8px}
+.tip ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tip li{display:grid;grid-template-columns:22px 1fr;font-size:13.5px;line-height:1.45}
+.tip li b{display:inline;margin:0}
+.main{background:#fff;border-radius:12px;padding:12px 14px;margin:4px 0 12px}
+.main .mt{font-size:15px;font-weight:800;margin-bottom:6px}
+.main .mr{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.5}
+.main .mr .k{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--mint-d);background:var(--mint-l);border-radius:6px;padding:1px 7px;margin-top:8px}
+.main .mr .k:first-child{margin-top:0}
+.sub{font-size:12px;font-weight:700;color:#6B5B3E;margin-bottom:6px}
+
+.prog{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin:2px 0 16px}
+.prog i{display:block;height:100%;background:var(--mint);border-radius:3px;transition:width .3s}
+.step-lab{font-size:12px;font-weight:700;color:var(--mint-d);margin-bottom:6px}
+.big{font-size:44px;margin:6px 0 10px}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.box p{font-size:14px;line-height:1.65;color:#374151}
+.box .k{display:inline-block;font-size:12px;font-weight:700;color:var(--mint-d);background:var(--mint-l);border-radius:6px;padding:1px 8px;margin:10px 0 4px}
+.box .k:first-child{margin-top:0}
+.box .path{font-size:12px;color:var(--sub);margin-top:8px}
+.box a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--mint-d);text-decoration:none}
+.chk{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;cursor:pointer;font-size:14px;font-weight:700;user-select:none}
+.chk .b{width:22px;height:22px;border-radius:6px;border:2px solid #C3C8CF;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex:none}
+.chk.on{border-color:var(--mint);background:var(--mint-l)}
+.chk.on .b{background:var(--mint);border-color:var(--mint)}
+.btn:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+.chip.sel,.day.sel{border-color:var(--mint);background:var(--mint-l)}
+.done{text-align:center}
+.done h1{font-size:24px}
+.done .msg{font-size:15px;line-height:1.7;margin-top:12px;color:#374151}
+.done ul{list-style:none;text-align:left;margin:20px 0 6px;display:flex;flex-direction:column;gap:8px}
+.done li{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;gap:8px}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;font-size:18px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(760px) rotate(360deg);opacity:.2}}
+.hint{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#B45309;background:#FFF7E6;border-radius:10px;padding:8px 12px;margin:10px 0 2px}
+.hint.ok{color:var(--mint-d);background:var(--mint-l)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(42,193,188,.55)}70%{box-shadow:0 0 0 10px rgba(42,193,188,0)}100%{box-shadow:0 0 0 0 rgba(42,193,188,0)}}
+.need{animation:pulse 1.4s infinite;border-color:var(--mint)!important}
+
+.scr{padding:18px 18px 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.grid3 .chip{padding:9px 6px;font-size:12.5px;flex-direction:column;gap:2px;text-align:center;align-items:center;justify-content:center;border-radius:12px;min-height:58px}
+.grid3 .chip .e{font-size:20px}
+.qlab{font-size:14px;font-weight:800;margin-top:14px}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;cursor:pointer;font-family:inherit;text-align:center}
+.pill b{display:block;font-size:13px;color:var(--ink)}.pill span{font-size:11.5px;color:var(--sub)}
+.pill.sel{border-color:var(--mint);background:var(--mint-l)}
+.h1s{font-size:22px;line-height:1.35;font-weight:800;letter-spacing:-.5px}
+.h1s em{font-style:normal;color:var(--mint-d)}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.item .it{font-size:15px;font-weight:800;margin-bottom:6px}
+.item p{font-size:13.5px;line-height:1.65;color:#374151}
+.item p.after{color:var(--sub);font-size:12.5px;margin-top:6px}
+.topbar{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+.topbar .prog{flex:1;margin:0}
+.back{flex:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
+.back:hover{color:var(--ink,#111)}
+.item .path{font-size:12px;color:var(--sub);margin-top:8px}
+.item a{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--mint-d);text-decoration:none}
+.item .chk{margin-top:10px;padding:11px 14px}
+/* 말풍선 안내 */
+.cm{display:none;position:relative;background:var(--mint-d);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:10px;margin:10px 0 9px;width:max-content;max-width:100%;animation:bob 1.2s ease-in-out infinite;z-index:2}
+.cm:after{content:'';position:absolute;left:22px;bottom:-6px;border:6px solid transparent;border-top-color:var(--mint-d);border-bottom:0}
+.cm.show{display:block}
+.cm.ctr{margin-left:auto;margin-right:auto}.cm.ctr:after{left:50%;margin-left:-6px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.mr .rf{display:block;margin-top:6px;padding:8px 10px;background:var(--mint-l);border-radius:8px;font-weight:600;color:#145E5B}
+.main{border:2px solid var(--mint)!important;background:#fff;padding:16px 18px}
+.main .mt{font-size:14px;color:var(--mint-d);margin-bottom:4px}
+.main .kl{font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.3px;margin-bottom:10px;color:var(--ink)}
+.main .kl em{font-style:normal;color:var(--mint-d)}
+/* ===== 가로 960px 레이아웃 ===== */
+body{padding:20px 12px;display:block}
+.phone{width:100%;max-width:960px;margin:0 auto;min-height:0;border:none;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.notch{display:none}
+.scr{min-height:480px;padding:32px 40px 32px}
+.h1s{font-size:28px}
+.grid3{grid-template-columns:repeat(7,1fr)}
+.pills{grid-template-columns:repeat(6,1fr)}
+.btn{max-width:420px;margin-left:auto;margin-right:auto}
+.btn.sec{margin-top:8px}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start;margin-top:8px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{display:flex;flex-direction:column}.item .chk{margin-top:auto}
+.item p{flex:none}
+.done ul{max-width:560px;margin-left:auto;margin-right:auto}
+.main{border:1.5px solid var(--line)}
+.row{grid-template-columns:90px 1fr}
+.trk{height:34px}
+@media (max-width:720px){
+  .main{padding:16px}
+  .main .kl{font-size:20px}
+  .main .mr{font-size:15px;line-height:1.6}
+  .mr .rf{font-size:14.5px}
+  .main .mr .k{font-size:13px}
+  body{padding:0;background:#fff}
+  .phone{border-radius:0;box-shadow:none}
+  .scr{min-height:0;padding:18px 16px 22px}
+  .h1s{font-size:22px}
+  .grid3{grid-template-columns:repeat(3,1fr)}
+  .pills{grid-template-columns:repeat(3,1fr)}
+  .cols{grid-template-columns:1fr;gap:12px}
+  .items{grid-template-columns:1fr}
+  .row{grid-template-columns:74px 1fr}
+}
+
+/* ===== 글씨 키움 (전체) ===== */
+.h1s{font-size:30px}
+h2{font-size:24px}
+.lead{font-size:15.5px}
+.qlab{font-size:16px;margin-top:18px}
+.grid3 .chip{font-size:14.5px;min-height:66px}
+.grid3 .chip .e{font-size:24px}
+.pill b{font-size:15px}.pill span{font-size:13px}.pill{padding:11px 4px}
+.tag{font-size:13.5px}
+.row .t{font-size:13.5px}.row .t b{font-size:15px}
+.trk{height:36px}.trk .fill{font-size:14px}
+.legend{font-size:12.5px}
+.main .mt{font-size:15px}
+.main .kl{font-size:22px}
+.main .mr{font-size:16px;line-height:1.65}
+.main .mr .k{font-size:13.5px}
+.mr .rf{font-size:15px}
+.chk{font-size:16px;padding:15px 18px}
+.chk .b{width:24px;height:24px}
+.btn{font-size:17px;padding:17px}
+.cm{font-size:14px;padding:8px 13px}
+.item .it{font-size:17px;margin-bottom:10px}
+.item p{font-size:15px}
+.item .path{font-size:13.5px}
+.item p.after{font-size:14px}
+.note{font-size:12.5px}
+.done h1{font-size:28px}
+.done .msg{font-size:17px}
+.done li{font-size:15.5px}
+.link{font-size:15px}
+@media (max-width:720px){
+  .h1s{font-size:25px}
+  h2{font-size:22px}
+  .lead{font-size:15px}
+  .grid3 .chip{font-size:14px;min-height:64px}
+  .pill b{font-size:14.5px}
+  .row{grid-template-columns:80px 1fr}
+  .main .kl{font-size:21px}
+  .main .mr{font-size:16px}
+  .mr .rf{font-size:15px}
+  .done h1{font-size:25px}
+}
+
+body{word-break:keep-all;overflow-wrap:break-word}
+.cols{grid-template-columns:1fr 1fr;align-items:stretch;gap:20px}
+.pcard{border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.pcard .pt,.main .mt{font-size:15px;font-weight:800;color:var(--mint-d);margin-bottom:10px}
+.pcard .bars{margin:0 0 8px;flex:1;justify-content:space-around}
+.main{margin:0!important;border-radius:16px;display:flex;flex-direction:column;padding:18px!important}
+.main .kl{margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.st{background:var(--bg);border-radius:12px;padding:12px}
+.st .sl{font-size:13px;color:var(--sub);line-height:1.35}
+.st .sv{font-size:24px;font-weight:800;color:var(--ink);margin-top:4px;letter-spacing:-.5px}
+.st .sv small{font-size:14px;font-weight:700;color:var(--sub);margin-left:2px}
+.st .sd{font-size:13.5px;font-weight:700;color:#145E5B;margin-top:4px;line-height:1.4}
+.st.m{background:var(--mint-l)}
+.foot{font-size:14.5px;color:#374151;line-height:1.6;margin-top:auto}
+.foot b{color:var(--mint-d)}
+.main .where{font-size:13px;color:var(--sub);margin:-6px 0 12px}
+#cm1{margin-left:auto;margin-right:auto}
+.st1{background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.st1 .sl{font-size:13.5px;color:var(--sub)}
+.st1 .sv{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-top:2px}
+.st1 .sv small{font-size:15px;font-weight:700;color:var(--sub);margin-left:2px}
+.main .kl.calm{font-size:23px}
+.main .kl.calm em{background:linear-gradient(transparent 58%,#BFF0EC 58%);padding:0 2px}
+.st1 .sv2{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.st1 .big{font-size:32px;font-weight:800;color:var(--mint-d);letter-spacing:-.5px}
+.st1 .sd{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:0;margin-left:4px}
+.rfl{margin-top:10px;padding:10px 12px;background:var(--mint-l);border-radius:10px;font-size:15.5px;font-weight:600;color:#145E5B;line-height:1.5}
+.rfl b{color:var(--mint-d);font-weight:800}
+.rfs{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-top:3px}
+#cm1:after{left:50%;margin-left:-6px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}.st .sv{font-size:22px}.main .kl br{display:none}.stats{grid-template-columns:1fr}.st .sl br{display:none}}
+</style><style id="news-mobile">/* 준비시간 파트 휴대폰 최적화 (폭 600px 이하에서만 적용, PC는 그대로) — 12/15 로운님 요청 */
+@media (max-width:600px){
+.scr{padding:14px 14px 16px!important}
+/* ① 업종·날 고르기 */
+#s0 .h1s{font-size:20px!important;line-height:1.3!important;margin-bottom:2px!important}
+#s0 .h1s em{display:inline!important}
+#s0 .lead{font-size:13px!important;margin:2px 0 0!important}
+#s0 .qlab{margin:10px 0 6px!important;font-size:15px!important}
+#cmCat,#cmDay{display:none!important}
+#cats.grid3{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+#cats .chip{padding:7px 2px!important;min-height:0!important;font-size:12.5px!important;gap:2px!important;letter-spacing:-.4px}
+#cats .chip .e{font-size:20px!important;line-height:1.1!important;height:auto!important;margin:0!important}
+#days.pills{gap:6px!important}
+#days .pill{padding:6px 2px!important;min-height:0!important}
+#days .pill b{font-size:14px!important}
+#days .pill span{font-size:11.5px!important}
+#b0{margin-top:10px!important}
+/* ② 결과 */
+#s1 #rt{margin-bottom:4px!important}
+#s1 #rh{font-size:19px!important;margin:2px 0 8px!important}
+#s1 .cols{gap:8px!important}
+#s1 .pcard{padding:10px 12px!important}
+#s1 .pt{margin-bottom:4px!important;font-size:13px!important}
+#s1 .bars{gap:3px!important}
+#s1 .row{height:24px!important;min-height:0!important}
+#s1 .t{display:flex!important;gap:4px;align-items:center;font-size:12.5px!important;white-space:nowrap;height:24px!important}
+#s1 .t *{font-size:12px!important;margin:0!important}
+#s1 .trk{height:24px!important}
+#s1 .trk *{line-height:24px!important;font-size:12px!important}
+#s1 .legend{display:none!important}
+#s1 .main{padding:10px 12px!important}
+#s1 .mt{display:none!important}
+#s1 .kl{font-size:17px!important;line-height:1.4!important;margin:0 0 6px!important}
+#s1 .kl br{display:none}
+#s1 .st1{padding:8px 10px!important}
+#s1 .sl{font-size:12px!important}
+#s1 .sv{margin:0!important}
+#s1 .sv2{font-size:15px!important}
+#s1 .big{font-size:24px!important}
+#s1 .rfl{padding:6px 8px!important;margin-top:4px!important;font-size:12px!important;line-height:1.4!important}
+#s1 .rfl b{font-size:12px!important}
+#s1 .rfs{font-size:10.5px!important}
+#s1 .foot{font-size:12px!important;margin-top:4px!important}
+#cm1,#cm1b{display:none!important}
+#s1 .chk{padding:8px 10px!important;margin:8px 0 0!important;min-height:0!important;font-size:13px!important}
+#s1 .btn{min-height:0!important;padding:13px 8px!important;font-size:15px!important;margin-top:8px!important}
+#s1 .btn.sec{background:none!important;border:none!important;box-shadow:none!important;padding:6px!important;margin-top:2px!important;font-size:13px!important;font-weight:600!important;color:var(--sub)!important;text-decoration:underline;text-underline-offset:3px}
+#s1 .note{font-size:10px!important;line-height:1.35!important;margin-top:4px!important}
+
+/* ③ 함께 챙길 것 (배민소식판만) */
+#s2 h2{font-size:19px!important;line-height:1.3!important;margin:4px 0 2px!important}
+#s2 .lead{font-size:12.5px!important;margin:0 0 8px!important}
+#s2 .items{gap:8px!important}
+#s2 .item{padding:10px 12px!important}
+#s2 .it{font-size:14.5px!important;margin-bottom:6px!important}
+#s2 .item p,#s2 .item>span{font-size:12.5px!important;line-height:1.6!important;margin:0!important}
+#s2 .path{font-size:11px!important;margin:5px 0 0!important}
+#s2 .cm{display:none!important}
+#s2 .chk{padding:6px 10px!important;margin:6px 0 0!important;min-height:0!important;font-size:13px!important}
+#s2 .btn{padding:13px 8px!important;font-size:15px!important;margin-top:8px!important}
+#s2 .item p.after{font-size:12px!important;margin-top:5px!important}
+.topbar{margin:0 0 10px!important}
+.back{font-size:12.5px!important;padding:4px 10px!important}
+.main .where{font-size:11.5px!important;margin:-4px 0 8px!important}
+}
+</style></head><body>
+<div class="phone"><div class="notch"></div>
+
+<section class="scr on" id="s0">
+  <div class="prog"><i style="width:25%"></i></div>
+  <div class="h1s">🎄 연휴에 우리 가게는 <em>언제 바쁠까요?</em></div>
+  <p class="lead" style="margin-top:6px">작년 연휴 주문 데이터를 확인하고, 장사 준비를 해 보세요!</p>
+  <div class="qlab">우리 가게 업종</div>
+  <div class="cm show" id="cmCat">👇 우리 가게 업종을 눌러 주세요</div>
+  <div class="grid3" id="cats"></div>
+  <div class="qlab">궁금한 날</div>
+  <div class="cm" id="cmDay">👇 궁금한 날을 눌러 주세요</div>
+  <div class="pills" id="days">
+    <button class="pill" data-k="EVE"><b>🎄 이브</b><span>12/24(목)</span></button>
+    <button class="pill" data-k="XMS"><b>🎁 성탄절</b><span>12/25(금)</span></button>
+    <button class="pill" data-k="NYE"><b>🎆 31일</b><span>12/31(목)</span></button>
+    <button class="pill" data-k="NY1"><b>🌅 신정</b><span>1/1(금)</span></button>
+    <button class="pill" data-k="NY2"><b>🗓 연휴 토</b><span>1/2(토)</span></button>
+    <button class="pill" data-k="NY3"><b>🗓 연휴 일</b><span>1/3(일)</span></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="cm ctr" id="cmGo">👇 결과를 확인해 보세요</div>
+  <button class="btn pri" id="b0" disabled onclick="result()" style="margin-top:6px">업종과 날을 골라 주세요</button>
+</section>
+
+<section class="scr" id="s1">
+  <div class="topbar"><button class="back" type="button" onclick="go(0)" aria-label="이전 단계로">‹ 이전</button><div class="prog"><i style="width:50%"></i></div></div>
+  <span class="tag" id="rt"></span>
+  <h2 id="rh"></h2>
+  <div class="cols">
+  <div class="pcard"><div class="pt">📊 작년 이날 시간대별 주문</div>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i></i>평소 = 1배</span><span id="lg">작년 같은 날 주문 수를 평소 같은 시간대와 비교</span></div>
+  </div>
+  <div class="main" id="c1"></div>
+  </div>
+  <div class="cm show" id="cm1">👇 읽고 나서 눌러 주세요</div>
+  <div class="chk need" style="max-width:560px;margin-left:auto;margin-right:auto"><span class="b">✓</span>준비시간 활용법을 확인했어요</div>
+  <div class="spacer"></div>
+  <div class="cm ctr" id="cm1b">👇 다음으로 넘어가 주세요</div>
+  <button class="btn pri" disabled data-t="다음: 함께 챙길 것 3가지" onclick="go(2)" style="margin-top:6px">위 상자를 체크해 주세요</button>
+  <p class="note">*작년(2025년 12월~2026년 1월 초) 배민배달 주문 기준. 평소는 2025년 12월 같은 요일 같은 시간대 하루 평균(평일 10·11·17·18일, 토 13·20일, 일 14·21일). 제안시간 비교는 2026년 12월 12·13일(주말)과 8·9일(평일)의 같은 시간대 비교. 올해 연휴는 다를 수 있어요.</p>
+</section>
+
+<section class="scr" id="s2">
+  <div class="topbar"><button class="back" type="button" onclick="go(1)" aria-label="이전 단계로">‹ 이전</button><div class="prog"><i style="width:75%"></i></div></div>
+  <h2>바쁜 연휴,<br>이것도 함께 챙겨 보세요</h2>
+  <p class="lead" style="margin-top:4px">주문취소를 미리 막는 세 가지예요. 모두 체크하면 준비가 끝나요.</p>
+  <div class="items">
+    <div class="item"><div class="it">🔔 접수가 어렵다면 → 영업 임시중지</div>
+      <p>받은 주문은 취소하지 말고, 새 주문만 잠깐 멈춰 주세요.</p>
+      <p class="after">↩ 상황이 나아지면 임시중지를 꺼 주세요</p>
+      <p class="path">[배민셀프서비스 &gt; 전체현황·임시중지]</p>
+      <div class="cm">👇 눌러서 체크해 주세요</div><div class="chk need"><span class="b">✓</span>확인했어요</div></div>
+    <div class="item"><div class="it">🍗 재료가 떨어졌다면 → 품절 처리</div>
+      <p>받아 놓고 취소하지 않게, 그 메뉴만 품절 처리해 주세요.</p>
+      <p class="after">↩ 재료를 채우면 [해제]를 눌러 주세요</p>
+      <p class="path">[배민셀프서비스 &gt; 메뉴관리 &gt; 품절·숨김]</p>
+      <div class="cm">👇 눌러서 체크해 주세요</div><div class="chk need"><span class="b">✓</span>확인했어요</div></div>
+    <div class="item"><div class="it">🎆 운영시간이 달라진다면 → 영업시간 점검</div>
+      <p><span id="it3"></span> 일찍 닫는 날은 운영시간을 미리 바꿔 두세요.</p>
+      <p class="after">↩ 연휴가 끝나면 원래대로 되돌려 주세요</p>
+      <p class="path">[배민셀프서비스 &gt; 가게관리 &gt; 운영정보]</p>
+      <div class="cm">👇 눌러서 체크해 주세요</div><div class="chk need"><span class="b">✓</span>확인했어요</div></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="cm ctr" id="cm2b">👇 준비를 마무리해 주세요</div>
+  <button class="btn pri" id="b2" disabled onclick="finish()" style="margin-top:6px">세 가지를 모두 체크해 주세요</button>
+</section>
+
+<section class="scr done" id="s3">
+  <div class="conf" id="conf"></div>
+  <div class="topbar"><button class="back" type="button" onclick="go(2)" aria-label="이전 단계로">‹ 이전</button><div class="prog"><i style="width:100%"></i></div></div>
+  <div class="big">🎉</div>
+  <h1>연휴 준비 끝!</h1>
+  <p class="msg"><span id="who"></span> 파트너님,<br>한 해 동안 정말 고생 많으셨어요.<br><b>새해 복 많이 받으세요!</b></p>
+  <ul>
+    <li><span>✅</span><span id="d1"></span></li>
+    <li><span>✅</span><span>접수가 어려우면 취소 대신 영업 임시중지</span></li>
+    <li><span>✅</span><span>재료가 떨어지면 품절 처리</span></li>
+    <li><span>✅</span><span id="d4"></span></li>
+  </ul>
+  <div class="spacer"></div>
+  <button class="btn sec" onclick="again()">다른 날도 확인하기</button>
+</section>
+</div>
+<script>
+(function(){
+var CATS=[{"n": "치킨", "e": "🍗", "d": {"EVE": [0.97, 0.92, 1.17, 1.57, 1.71], "XMS": [1.35, 2.09, 2.1, 1.37, 1.16], "NYE": [1.12, 1.18, 1.31, 1.63, 2.06], "NY1": [0.84, 1.17, 1.52, 1.11, 1.11], "NY2": [0.62, 0.6, 0.66, 0.84, 0.97], "NY3": [0.67, 0.61, 0.73, 0.89, 0.97]}, "r": {"EVE": 4, "XMS": 1, "NYE": 4, "NY1": 0.5, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "피자", "e": "🍕", "d": {"EVE": [1.01, 0.93, 1.15, 1.86, 1.93], "XMS": [1.85, 2.81, 2.7, 2.01, 1.51], "NYE": [1.0, 1.07, 1.15, 1.66, 2.05], "NY1": [1.23, 1.79, 2.22, 1.49, 1.3], "NY2": [0.78, 0.74, 0.82, 0.9, 0.97], "NY3": [0.74, 0.74, 0.86, 0.96, 0.97]}, "r": {"EVE": 2, "XMS": 1, "NYE": 3, "NY1": 0.5, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "족발·보쌈", "e": "🐷", "d": {"EVE": [1.04, 1.06, 1.38, 2.04, 2.04], "XMS": [1.71, 2.83, 2.97, 1.8, 1.35], "NYE": [1.06, 1.21, 1.7, 2.39, 2.44], "NY1": [1.33, 2.14, 2.65, 1.57, 1.12], "NY2": [0.97, 0.81, 0.85, 0.96, 0.99], "NY3": [1.0, 0.85, 0.95, 0.99, 0.97]}, "r": {"EVE": 2, "XMS": 0.5, "NYE": 4, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "양식", "e": "🍝", "d": {"EVE": [0.99, 1.04, 1.22, 1.89, 1.72], "XMS": [1.37, 1.67, 2.13, 1.9, 1.52], "NYE": [0.99, 1.1, 1.13, 1.4, 1.34], "NY1": [0.88, 0.96, 1.46, 1.13, 1.08], "NY2": [0.98, 0.98, 0.98, 1.02, 1.13], "NY3": [0.9, 0.99, 1.0, 1.07, 1.05]}, "r": {"EVE": 3, "XMS": 3, "NYE": 3, "NY1": 2, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "돈까스·회·일식", "e": "🍣", "d": {"EVE": [0.94, 0.99, 1.14, 1.58, 1.89], "XMS": [1.28, 1.37, 1.81, 1.52, 1.36], "NYE": [1.02, 1.14, 1.22, 1.62, 2.01], "NY1": [0.97, 1.04, 1.6, 1.22, 1.09], "NY2": [0.95, 0.97, 0.99, 1.01, 1.01], "NY3": [0.97, 0.97, 0.97, 1.0, 0.98]}, "r": {"EVE": 3, "XMS": 2, "NYE": 4, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "분식", "e": "🍢", "d": {"EVE": [1.02, 1.01, 1.02, 1.08, 1.31], "XMS": [1.51, 1.51, 1.63, 1.16, 1.18], "NYE": [1.11, 1.17, 1.07, 1.08, 1.29], "NY1": [1.46, 1.22, 1.6, 1.06, 1.08], "NY2": [0.94, 0.94, 0.93, 0.95, 1.01], "NY3": [0.92, 0.95, 0.99, 1.01, 0.99]}, "r": {"EVE": 3, "XMS": 1, "NYE": 4, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "중식", "e": "🥟", "d": {"EVE": [0.98, 1.01, 0.95, 1.13, 1.34], "XMS": [1.85, 1.92, 1.81, 1.33, 1.2], "NYE": [1.13, 1.31, 1.1, 1.25, 1.34], "NY1": [1.42, 1.53, 1.86, 1.31, 1.14], "NY2": [0.9, 0.92, 0.93, 0.97, 1.03], "NY3": [0.88, 0.93, 1.01, 1.04, 1.03]}, "r": {"EVE": 1, "XMS": 1, "NYE": 3, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "찜·탕", "e": "🍲", "d": {"EVE": [0.98, 1.0, 1.03, 1.16, 1.28], "XMS": [1.55, 1.69, 1.86, 1.36, 1.2], "NYE": [1.09, 1.24, 1.27, 1.4, 1.39], "NY1": [1.72, 1.72, 2.08, 1.43, 1.18], "NY2": [0.97, 0.98, 1.0, 1.1, 1.05], "NY3": [0.93, 0.99, 1.06, 1.06, 1.02]}, "r": {"EVE": 0.5, "XMS": 0.5, "NYE": 2, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "고기", "e": "🥩", "d": {"EVE": [0.95, 0.95, 0.94, 1.15, 1.27], "XMS": [1.2, 1.3, 1.53, 1.19, 1.08], "NYE": [0.97, 1.05, 1.06, 1.21, 1.33], "NY1": [1.17, 1.23, 1.59, 1.21, 1.06], "NY2": [1.02, 0.96, 0.96, 1.04, 1.03], "NY3": [0.95, 0.98, 1.0, 1.04, 1.02]}, "r": {"EVE": 1, "XMS": 0.5, "NYE": 2, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "야식", "e": "🌙", "d": {"EVE": [0.97, 0.93, 1.17, 1.74, 1.93], "XMS": [1.23, 1.76, 2.36, 1.68, 1.43], "NYE": [1.01, 1.13, 1.29, 1.83, 2.19], "NY1": [1.24, 1.2, 1.97, 1.37, 1.2], "NY2": [0.98, 0.86, 0.9, 0.98, 1.02], "NY3": [0.98, 0.98, 0.93, 1.03, 1.01]}, "r": {"EVE": 1, "XMS": 1, "NYE": 2, "NY1": 0.5, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "아시안", "e": "🍜", "d": {"EVE": [0.97, 0.96, 0.94, 1.07, 1.29], "XMS": [1.4, 1.44, 1.53, 1.18, 1.23], "NYE": [1.08, 1.17, 1.02, 1.11, 1.29], "NY1": [1.01, 1.09, 1.5, 1.09, 1.08], "NY2": [0.87, 0.88, 0.9, 0.97, 1.03], "NY3": [0.87, 0.91, 0.98, 1.01, 1.0]}, "r": {"EVE": 1, "XMS": 1, "NYE": 2, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "패스트푸드", "e": "🍔", "d": {"EVE": [1.1, 1.16, 1.01, 0.86, 0.97], "XMS": [1.71, 1.44, 1.28, 0.89, 0.96], "NYE": [1.04, 1.11, 1.05, 0.85, 0.95], "NY1": [1.24, 1.13, 1.5, 1.04, 1.15], "NY2": [0.9, 0.94, 0.99, 1.0, 1.06], "NY3": [0.89, 0.97, 1.02, 1.05, 1.07]}, "r": {"EVE": 1, "XMS": 2, "NYE": 0.5, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 0}}}, {"n": "카페·디저트", "e": "🍰", "d": {"EVE": [1.15, 1.18, 1.26, 1.41, 1.61], "XMS": [1.34, 1.72, 2.05, 1.78, 1.51], "NYE": [1.22, 1.28, 1.35, 1.41, 1.87], "NY1": [1.33, 1.87, 2.21, 1.77, 1.48], "NY2": [1.0, 1.08, 1.08, 1.07, 1.06], "NY3": [0.96, 1.06, 1.07, 1.1, 1.04]}, "r": {"EVE": 0, "XMS": 0, "NYE": 1, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}, {"n": "백반·죽·도시락", "e": "🍱", "d": {"EVE": [0.97, 0.99, 0.94, 0.83, 0.99], "XMS": [1.38, 1.21, 1.26, 0.91, 1.01], "NYE": [1.06, 1.09, 1.03, 0.88, 0.94], "NY1": [1.49, 1.29, 1.56, 1.05, 1.1], "NY2": [0.99, 0.98, 0.99, 1.05, 1.06], "NY3": [0.94, 0.99, 1.02, 1.05, 1.01]}, "r": {"EVE": 0, "XMS": 0.5, "NYE": 0.5, "NY1": 1, "NY2": 0, "NY3": 0}, "f": {"day": {"f": 100}, "pm": {"f": 100}}}];
+var ST=['아침','오전 11시','오후 2시','오후 5시','저녁 8시'], EN=['오전 11시','오후 2시','오후 5시','저녁 8시','밤'];
+var BL=[['아침','~11시'],['점심','11~14시'],['오후','14~17시'],['저녁','17~20시'],['밤','20시~']];
+var DN={EVE:'크리스마스 이브',XMS:'성탄절',NYE:'12월 31일',NY1:'1월 1일',NY2:'1월 2일(토)',NY3:'1월 3일(일)'};
+var WE={NY2:1,NY3:1}, NEWY={NYE:1,NY1:1,NY2:1,NY3:1};
+var cur=null,k=null,when=null,rise=0;
+function eun(t){var c=t.charCodeAt(t.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0)?t+'은':t+'는'}
+function span(a,b){if(b===4&&a===3)return '저녁 5시 이후'; if(b===4)return ST[a]+' 이후'; if(a===0)return EN[b]+' 전'; var e=EN[b]; if(ST[a].slice(0,2)===e.slice(0,2)) e=e.slice(3); return ST[a]+'~'+e}
+window.go=function(n){document.querySelectorAll('.scr').forEach(function(s,i){s.classList.toggle('on',i===n)})};
+function sh(id,on){document.getElementById(id).classList.toggle('show',!!on)}
+function upd0(){var b=document.getElementById('b0');
+  sh('cmCat',!cur); sh('cmDay',cur&&!k); sh('cmGo',cur&&k);
+  if(cur&&k){b.disabled=false;b.textContent='결과 보기';b.classList.add('need')}
+  else{b.disabled=true;b.textContent=cur?'궁금한 날을 골라 주세요':(k?'업종을 골라 주세요':'업종과 날을 골라 주세요');b.classList.remove('need')}}
+var box=document.getElementById('cats');
+CATS.forEach(function(c){var b=document.createElement('button');b.className='chip';b.innerHTML='<span class="e">'+c.e+'</span>'+c.n;
+  b.onclick=function(){box.querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');cur=c;upd0()};box.appendChild(b)});
+document.querySelectorAll('#days .pill').forEach(function(b){b.onclick=function(){document.querySelectorAll('#days .pill').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');k=b.dataset.k;upd0()}});
+var s1chk=document.querySelector('#s1 .chk'), s1btn=document.querySelector('#s1 .btn.pri');
+s1chk.onclick=function(){var on=!s1chk.classList.contains('on');s1chk.classList.toggle('on',on);s1chk.classList.toggle('need',!on);s1btn.disabled=!on;s1btn.textContent=on?s1btn.dataset.t:'위 상자를 체크해 주세요';s1btn.classList.toggle('need',on);sh('cm1',!on);sh('cm1b',on)};
+var s2c=document.querySelectorAll('#s2 .chk'), b2=document.getElementById('b2');
+function upd2(){var n=[].filter.call(s2c,function(x){return x.classList.contains('on')}).length, first=true;
+  s2c.forEach(function(c){var bub=c.previousElementSibling, on=c.classList.contains('on'); bub.classList.toggle('show',!on&&first); if(!on) first=false});
+  b2.disabled=n<3;b2.textContent=n<3?('세 가지를 모두 체크해 주세요 ('+n+'/3)'):'준비 끝!';b2.classList.toggle('need',n===3);sh('cm2b',n===3)}
+s2c.forEach(function(c){c.onclick=function(){var on=!c.classList.contains('on');c.classList.toggle('on',on);c.classList.toggle('need',!on);upd2()}});
+window.result=function(){
+  var v=cur.d[k],mx=Math.max.apply(null,v),pk=v.indexOf(mx);
+  var hot=v.map(function(m){return m>=1.3&&m>=mx-0.3});var a=pk,b=pk;
+  while(a>0&&hot[a-1])a--; while(b<4&&hot[b+1])b++;
+  when=(mx<1.15)?null:span(a,b);
+  rise=cur.r[k];
+  document.getElementById('rt').textContent=cur.e+' '+cur.n+' · '+DN[k];
+  document.getElementById('rh').innerHTML=when?'가장 바쁜 시간은 <em style="font-style:normal;color:var(--mint-d)">'+when+'</em>':((v.reduce(function(x,y){return x+y},0)/5<0.9)?(WE[k]?'평소 주말보다 한가했어요':'평소보다 한가했어요'):(WE[k]?'평소 주말과 비슷했어요':'평소와 비슷했어요'));
+  document.getElementById('lg').textContent=WE[k]?'작년 같은 날 주문 수를 평소 같은 요일·시간대와 비교':'작년 같은 날 주문 수를 평소 같은 시간대와 비교';
+  var scale=Math.max(2.2,mx+0.2),bars=document.getElementById('bars');bars.innerHTML='';
+  v.forEach(function(m,i){var r=document.createElement('div');r.className='row';
+    r.innerHTML='<div class="t"><b>'+BL[i][0]+'</b>'+BL[i][1]+'</div><div class="trk"><div class="base" style="width:'+(100/scale)+'%"></div><div class="fill'+((when&&i>=a&&i<=b)?' hot':'')+'" style="width:0%">평소의 '+m.toFixed(1)+'배</div></div>';
+    bars.appendChild(r);setTimeout(function(){r.querySelector('.fill').style.width=Math.max(m/scale*100,34)+'%'},30)});
+  var n=Math.floor(rise);
+  function rfLine(){var f=cur.f[(when&&a<3)?'day':'pm']||{}, p=f.f;
+    if(p===null||p===undefined||p>=80) return '제안시간은 <b>주문 데이터를 반영해</b> 안내돼요. 바쁠 땐 제안시간을 먼저 확인해 주세요';
+    return '실제 조리 시간이 더 필요할 때 제안시간은 <b>일부만 늘어나서</b> 안내돼요. 바쁠 땐 제안시간을 꼭 확인해 주세요<span class="rfs">*최근 주말 주문이 몰린 시간 기준</span>'}
+  var sv = n>=1 ? ('+'+n+'분<small>정도</small>') : (rise>=0.3 ? '1분 안쪽' : '평소와 비슷');
+  document.getElementById('c1').innerHTML='<div class="mt">⏱ 준비시간은 이렇게</div>'
+    +(when?'<div class="kl"><em>'+when+'</em>엔 제안시간을 먼저 보고, <br>부족할 때만 조금 더해 보세요</div>'
+          :'<div class="kl calm">이날은 평소처럼 <br><em>제안시간을 적극 활용</em>해 보세요 👍</div>')
+    +'<div class="where">ⓘ 제안시간은 주문을 접수할 때 처음 보이는 준비시간이에요</div>'
+    +'<div class="st1"><div class="sl">작년 '+(when?'이 시간':'이날')+' '+cur.n+' 업종 실제 조리 시간은</div>'
+    +'<div class="sv">'+(n>=1?'<span class="sv2">평소보다</span> <span class="big">'+n+'분</span> <span class="sv2">정도 더 걸렸어요</span>':'<span class="sv2">'+(rise>=0.3?'평소보다 1분 안쪽 더 걸렸어요':'평소와 비슷했어요')+'</span>')+'</div>'
+    +'<div class="rfl">📈 '+rfLine()+'</div></div>'
+    +(when?'<div class="foot">평소 시간대엔 <b>제안시간을 그대로</b> 활용해 보세요.</div>'
+          :'<div class="foot">그래도 갑자기 바빠지면 제안시간을 먼저 보고, 부족할 때만 조금 더해 보세요.</div>');
+  document.getElementById('it3').textContent=NEWY[k]?'1월 1일(금)부터 3일 연휴예요.':'12월 25일(금)부터 3일 연휴예요.';
+  document.getElementById('who').textContent=cur.e+' '+cur.n;
+  document.getElementById('d1').textContent=when?(when+'엔 제안시간을 먼저 보고, 부족할 때만 조금 더하기'):'이날은 평소처럼 제안시간 적극 활용하기';
+  document.getElementById('d4').textContent=(NEWY[k]?'1월 1일':'12월 25일')+'부터 연휴, 영업시간 미리 점검';
+  s1chk.classList.remove('on');s1chk.classList.add('need');s1btn.disabled=true;s1btn.textContent='위 상자를 체크해 주세요';s1btn.classList.remove('need');
+  s2c.forEach(function(c){c.classList.remove('on');c.classList.add('need')});b2.disabled=true;b2.textContent='세 가지를 모두 체크해 주세요 (0/3)';b2.classList.remove('need');
+  upd2(); sh('cm1',1); sh('cm1b',0);
+  go(1);
+};
+window.finish=function(){var cf=document.getElementById('conf');cf.innerHTML='';var em=['🎉','✨','🎄','🎁','❄️','🎆'];
+  for(var i=0;i<24;i++){var e=document.createElement('i');e.textContent=em[i%em.length];e.style.left=(Math.random()*100)+'%';e.style.animationDelay=(Math.random()*0.8)+'s';cf.appendChild(e)} go(3)};
+window.again=function(){document.querySelectorAll('#days .pill').forEach(function(x){x.classList.remove('sel')});k=null;upd0();go(0)};
+})();
+</script></body></html>
